@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Future Palace International School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ================= GLOBAL CSS ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --pink:#ff4f9a;
+    --blue:#142c78;
+    --yellow:#ffdc48;
+    --purple:#7b42d8;
+    --orange:#ff914d;
+    --dark:#07132f;
+}
+
+body{
+    overflow-x:hidden;
+    background:#fff;
+    color:var(--dark);
+}
+
+a{
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+}
+
+/* ================= NAVIGATION ================= */
+
+.navbar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:100;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+}
+
+.brand-icon{
+    width:52px;
+    height:52px;
+    border-radius:17px;
+    background:linear-gradient(135deg,var(--yellow),var(--pink));
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    color:#fff;
+}
+
+.brand h2{
+    font-size:19px;
+    font-weight:800;
+}
+
+.brand small{
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:27px;
+}
+
+.nav-links a{
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--yellow);
+}
+
+.nav-btn{
+    background:linear-gradient(135deg,var(--pink),var(--orange));
+    padding:12px 23px;
+    border-radius:30px;
+    box-shadow:0 7px 20px #ff4f9a55;
+}
+
+.menu-btn{
+    display:none;
+    width:45px;
+    height:45px;
+    border:0;
+    border-radius:50%;
+    background:#fff;
+    color:var(--blue);
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* ================= HERO SECTION ================= */
+
+/* Clean premium gradient hero with no text or background photo */
+
+.hero{
+    position:relative;
+    height:270px;
+    min-height:270px;
+    margin-bottom:165px;
+    overflow:visible;
+    background:linear-gradient(120deg,#142c78 0%,#342b91 48%,#7542c8 100%);
+}
+
+.hero::before,
+.hero::after{
+    content:none;
+    display:none;
+}
+
+.hero-content{
+    display:none!important;
+}
+
+/* ================= PRINCIPAL IMAGE ================= */
+
+/* Principal photo overlaps the lower edge of the hero */
+
+.principal-photo{
+    position:absolute;
+    left:50%;
+    top:100%;
+    transform:translate(-50%,-50%);
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    overflow:hidden;
+    border:9px solid #fff;
+    background:#fff;
+    box-shadow:0 12px 35px #00000035;
+    z-index:20;
+}
+
+.principal-photo img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 20%;
+}
+
+/* ================= COMMON SECTIONS ================= */
+
+section:not(.hero){
+    padding:90px 7%;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-heading span{
+    display:inline-block;
+    background:#ff4f9a18;
+    color:var(--pink);
+    padding:8px 20px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.section-heading h2{
+    font-size:clamp(28px,4vw,43px);
+    font-weight:800;
+    color:var(--blue);
+}
+
+.section-heading p{
+    color:#777;
+    margin-top:10px;
+}
+
+/* ================= ABOUT SECTION ================= */
+
+.about{
+    background:#fff8fc;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.about-image img{
+    width:100%;
+    height:430px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 40px #ff4f9a20;
+}
+
+.about-content h2{
+    color:var(--blue);
+    font-size:35px;
+    margin-bottom:18px;
+}
+
+.about-content h2 span{
+    color:var(--pink);
+}
+
+.about-content p{
+    color:#666;
+    line-height:1.9;
+    margin-bottom:15px;
+}
+
+.about-highlight{
+    background:#fff;
+    border-left:5px solid var(--pink);
+    padding:18px;
+    border-radius:12px;
+    margin-top:20px;
+    box-shadow:0 8px 25px #00000008;
+}
+
+/* ================= CLASSES SECTION ================= */
+
+.classes{
+    background:#fff;
+}
+
+.class-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.class-card{
+    padding:35px 20px;
+    border-radius:22px;
+    text-align:center;
+    transition:.3s;
+    border:1px solid #eee;
+}
+
+.class-card:nth-child(1){
+    background:#fff0f6;
+}
+
+.class-card:nth-child(2){
+    background:#edf5ff;
+}
+
+.class-card:nth-child(3){
+    background:#fff8e6;
+}
+
+.class-card:nth-child(4){
+    background:#f2edff;
+}
+
+.class-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px #00000012;
+}
+
+.class-icon{
+    width:75px;
+    height:75px;
+    border-radius:23px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 20px;
+    font-size:30px;
+    color:#fff;
+}
+
+.class-card:nth-child(1) .class-icon{
+    background:var(--pink);
+}
+
+.class-card:nth-child(2) .class-icon{
+    background:#3185e8;
+}
+
+.class-card:nth-child(3) .class-icon{
+    background:#ffb52e;
+}
+
+.class-card:nth-child(4) .class-icon{
+    background:var(--purple);
+}
+
+.class-card h3{
+    font-size:19px;
+    color:var(--blue);
+}
+
+.class-card p{
+    color:#777;
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* ================= FACILITIES ================= */
+
+.facilities{
+    background:linear-gradient(135deg,#fff2f8,#f1f6ff);
+}
+
+.facility-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
+}
+
+.facility-card{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px #00000008;
+    transition:.3s;
+}
+
+.facility-card:hover{
+    transform:translateY(-8px);
+}
+
+.facility-card i{
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.facility-card:nth-child(3n+1) i{
+    color:var(--pink);
+}
+
+.facility-card:nth-child(3n+2) i{
+    color:#3185e8;
+}
+
+.facility-card:nth-child(3n) i{
+    color:#ffb52e;
+}
+
+.facility-card h3{
+    color:var(--blue);
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.facility-card p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* ================= PLAYGROUND ================= */
+
+.playground{
+    background:#fff;
+}
+
+.playground-photo{
+    width:100%;
+    height:480px;
+    overflow:hidden;
+    border-radius:28px;
+    border:7px solid #fff;
+    box-shadow:0 15px 45px #00000015;
+}
+
+.playground-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ================= PRINCIPAL MESSAGE ================= */
+
+.principal{
+    background:linear-gradient(135deg,#142c78,#54227e);
+    color:#fff;
+    text-align:center;
+}
+
+.principal h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.principal p{
+    max-width:750px;
+    margin:auto;
+    line-height:2;
+    color:#eeeeff;
+}
+
+.principal strong{
+    display:block;
+    margin-top:25px;
+    color:var(--yellow);
+    font-size:20px;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery{
+    background:#fff8fc;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.035);
+    box-shadow:0 12px 30px #00000020;
+}
+
+/* ================= ADMISSION ================= */
+
+.admission{
+    background:linear-gradient(135deg,var(--pink),#8545d5);
+    color:#fff;
+    text-align:center;
+}
+
+.admission h2{
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.admission p{
+    margin-bottom:25px;
+    color:#fff;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:35px;
+    font-weight:700;
+    font-size:14px;
+    transition:.3s;
+}
+
+.admission .btn{
+    background:var(--yellow);
+    color:#172554;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    background:#fff;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    display:grid;
+    gap:20px;
+}
+
+.contact-item{
+    display:flex;
+    gap:18px;
+    padding:20px;
+    background:#fff5fa;
+    border-radius:16px;
+}
+
+.contact-item i{
+    color:var(--pink);
+    font-size:23px;
+}
+
+.contact-item h3{
+    color:var(--blue);
+    font-size:16px;
+}
+
+.contact-item p{
+    color:#777;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.contact-form{
+    padding:30px;
+    background:#f5f7ff;
+    border-radius:22px;
+}
+
+.contact-form h3{
+    font-size:23px;
+    color:var(--blue);
+    margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #e1e1e1;
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+    background:#fff;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus{
+    border-color:var(--pink);
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    background:linear-gradient(135deg,var(--pink),#8545d5);
+    color:#fff;
+    border:0;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    background:#07132f;
+    padding:55px 7% 25px;
+    color:#fff;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
+    padding-bottom:35px;
+}
+
+.footer h3{
+    font-size:20px;
+    margin-bottom:18px;
+    color:var(--yellow);
+}
+
+.footer p,
+.footer a{
+    color:#cbd5e1;
+    font-size:13px;
+    line-height:2.2;
+}
+
+.footer a:hover{
+    color:var(--pink);
+}
+
+.footer-bottom{
+    border-top:1px solid #ffffff20;
+    padding-top:20px;
+    text-align:center;
+    font-size:12px;
+    color:#aab3cc;
+}
+
+/* ================= WHATSAPP BUTTON ================= */
+
+.whatsapp-float{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:58px;
+    height:58px;
+    background:#25d366;
+    color:#fff;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    z-index:200;
+    box-shadow:0 8px 25px #00000030;
+}
+
+
+/* ================= BOTTOM ADMISSION BUTTON + POPUP ================= */
+.admission-bottom-btn{
+    position:fixed;
+    left:50%;
+    bottom:18px;
+    transform:translateX(-50%);
+    z-index:250;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-width:230px;
+    padding:15px 25px;
+    border:0;
+    border-radius:40px;
+    color:#fff;
+    background:linear-gradient(135deg,#ff4f9a,#7542d8);
+    box-shadow:0 10px 30px #54227e45;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+.admission-bottom-btn:hover{transform:translateX(-50%) translateY(-3px);}
+.admission-modal{
+    position:fixed;
+    inset:0;
+    z-index:500;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:#07132fcc;
+    backdrop-filter:blur(6px);
+}
+.admission-modal.active{display:flex;}
+.admission-modal-card{
+    position:relative;
+    width:min(100%,520px);
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:24px;
+    background:#fff;
+    box-shadow:0 25px 70px #00000040;
+    animation:admissionPop .25s ease;
+}
+.admission-modal-card .contact-form{background:#fff;padding:30px;}
+.admission-modal-card .contact-form h3{padding-right:35px;}
+.admission-close{
+    position:absolute;
+    top:14px;
+    right:14px;
+    z-index:2;
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    background:#fff0f6;
+    color:#d63384;
+    font-size:20px;
+    cursor:pointer;
+}
+@keyframes admissionPop{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+    .admission-bottom-btn{bottom:12px;width:calc(100% - 36px);max-width:340px;padding:14px 20px;}
+    .whatsapp-float{bottom:82px;right:18px;width:52px;height:52px;font-size:25px;}
+    .admission-modal{padding:12px;}
+    .admission-modal-card{max-height:92vh;border-radius:20px;}
+    .admission-modal-card .contact-form{padding:25px 20px;}
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:15px;
+    }
+
+    .class-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .facility-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-grid{
+        gap:25px;
+    }
+
+}
+
+/* ================= TABLET HERO ================= */
+
+@media(max-width:950px) and (min-width:701px){
+    .hero{
+        height:250px;
+        min-height:250px;
+        margin-bottom:150px;
+    }
+
+    .principal-photo{
+        width:290px;
+        height:290px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:15px 5%;
+    }
+
+    .brand h2{
+        font-size:15px;
+    }
+
+    .brand small{
+        font-size:8px;
+    }
+
+    .brand-icon{
+        width:43px;
+        height:43px;
+    }
+
+    .menu-btn{
+        display:grid;
+        place-items:center;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:75px;
+        right:5%;
+        left:5%;
+        background:#fff;
+        border-radius:18px;
+        padding:20px;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        box-shadow:0 15px 35px #00000025;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links a{
+        color:var(--blue);
+        padding:13px;
+        border-bottom:1px solid #eee;
+    }
+
+    .nav-links .nav-btn{
+        color:#fff;
+        text-align:center;
+        margin-top:12px;
+    }
+
+    .hero{
+        height:190px;
+        min-height:190px;
+        margin-bottom:125px;
+    }
+
+    .principal-photo{
+        width:230px;
+        height:230px;
+        border-width:6px;
+    }
+
+    section:not(.hero){
+        padding:65px 6%;
+    }
+
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-image img{
+        height:300px;
+    }
+
+    .about-content h2{
+        font-size:28px;
+    }
+
+    .class-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:13px;
+    }
+
+    .class-card{
+        padding:25px 10px;
+    }
+
+    .facility-grid{
+        grid-template-columns:1fr;
+    }
+
+    .playground-photo{
+        height:280px;
+    }
+
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .gallery-grid img{
+        height:155px;
+    }
+
+    .principal h2,
+    .admission h2{
+        font-size:28px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:380px){
+
+    .hero{
+        height:175px;
+        min-height:175px;
+        margin-bottom:115px;
+    }
+
+    .principal-photo{
+        width:210px;
+        height:210px;
+    }
+
+    .class-card{
+        padding:22px 8px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+
+        <div>
+            <h2>Future Palace</h2>
+            <small>INTERNATIONAL SCHOOL</small>
+        </div>
+
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#classes">Classes</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+
+        <a href="#admission" class="nav-btn">Admission Open</a>
+
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <!-- Principal image overlaps the school image -->
+
+    <div class="principal-photo">
+
+        <img src="images/principal.jpg" alt="Future Palace Principal">
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="section-heading">
+
+        <span>ABOUT OUR SCHOOL</span>
+
+        <h2>Welcome to Our Happy Place</h2>
+
+        <p>Where learning becomes an exciting journey.</p>
+
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-image">
+
+            <img src="images/school-building.jpg" alt="Future Palace School Building">
+
+        </div>
+
+        <div class="about-content">
+
+            <h2>Learning Today, <span>Leading Tomorrow!</span></h2>
+
+            <p>
+                Welcome to Future Palace International School,
+                a place where children discover their talents,
+                develop confidence and build a strong foundation
+                for their future.
+            </p>
+
+            <p>
+                We believe that every child is special.
+                Our learning environment encourages creativity,
+                curiosity, discipline and overall development.
+            </p>
+
+            <div class="about-highlight">
+
+                <strong>
+                    <i class="fa-solid fa-heart" style="color:#ff4f9a"></i>
+                    Our Vision
+                </strong>
+
+                <p>
+                    To create a joyful learning environment where
+                    every child can learn, play and grow.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CLASSES ================= -->
+
+<section class="classes" id="classes">
+
+    <div class="section-heading">
+
+        <span>OUR CLASSES</span>
+
+        <h2>Explore Our Learning Levels</h2>
+
+        <p>A beautiful beginning for every little learner.</p>
+
+    </div>
+
+    <div class="class-grid">
+
+        <div class="class-card">
+
+            <div class="class-icon">
+                <i class="fa-solid fa-baby"></i>
+            </div>
+
+            <h3>Pre Nursery</h3>
+
+            <p>Learning through fun and discovery.</p>
+
+        </div>
+
+        <div class="class-card">
+
+            <div class="class-icon">
+                <i class="fa-solid fa-child"></i>
+            </div>
+
+            <h3>Nursery</h3>
+
+            <p>Building basic skills and confidence.</p>
+
+        </div>
+
+        <div class="class-card">
+
+            <div class="class-icon">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <h3>LKG &amp; UKG</h3>
+
+            <p>Developing strong learning foundations.</p>
+
+        </div>
+
+        <div class="class-card">
+
+            <div class="class-icon">
+                <i class="fa-solid fa-school"></i>
+            </div>
+
+            <h3>Class 1 to 4</h3>
+
+            <p>Growing knowledge and creativity.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FACILITIES ================= -->
+
+<section class="facilities" id="facilities">
+
+    <div class="section-heading">
+
+        <span>WHY CHOOSE US</span>
+
+        <h2>Learning Beyond Classrooms</h2>
+
+        <p>A balanced combination of education and activities.</p>
+
+    </div>
+
+    <div class="facility-grid">
+
+        <div class="facility-card">
+
+            <i class="fa-solid fa-palette"></i>
+
+            <h3>Creative Activities</h3>
+
+            <p>
+                Drawing, colouring and creative learning
+                activities for children.
+            </p>
+
+        </div>
+
+        <div class="facility-card">
+
+            <i class="fa-solid fa-futbol"></i>
+
+            <h3>Outdoor Games</h3>
+
+            <p>
+                Physical activities and outdoor games
+                for healthy development.
+            </p>
+
+        </div>
+
+        <div class="facility-card">
+
+            <i class="fa-solid fa-music"></i>
+
+            <h3>Music &amp; Dance</h3>
+
+            <p>
+                Enjoyable music and dance activities
+                to develop confidence.
+            </p>
+
+        </div>
+
+        <div class="facility-card">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <h3>Safe Environment</h3>
+
+            <p>
+                A friendly and caring environment
+                for young learners.
+            </p>
+
+        </div>
+
+        <div class="facility-card">
+
+            <i class="fa-solid fa-chalkboard-user"></i>
+
+            <h3>Experienced Teachers</h3>
+
+            <p>
+                Supportive teaching and individual
+                attention to children.
+            </p>
+
+        </div>
+
+        <div class="facility-card">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h3>Overall Development</h3>
+
+            <p>
+                Encouraging communication, creativity
+                and social skills.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PLAYGROUND ================= -->
+
+<section class="playground">
+
+    <div class="section-heading">
+
+        <span>OUR CAMPUS</span>
+
+        <h2>Play, Explore &amp; Grow</h2>
+
+        <p>Every day is a new adventure.</p>
+
+    </div>
+
+    <div class="playground-photo">
+
+        <img src="images/playground.webp" alt="Future Palace School Playground">
+
+    </div>
+
+</section>
+
+<!-- ================= PRINCIPAL MESSAGE ================= -->
+
+<section class="principal">
+
+    <h2>A Message from Our Principal</h2>
+
+    <p>
+        At Future Palace International School, we believe that
+        childhood is the most important stage of learning.
+        Our aim is to provide children with a joyful, caring
+        and inspiring environment where they can discover
+        their abilities and develop into confident individuals.
+    </p>
+
+    <strong>Future Palace International School</strong>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-heading">
+
+        <span>SCHOOL GALLERY</span>
+
+        <h2>Our Beautiful Campus</h2>
+
+        <p>A glimpse of our school environment.</p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="images/school-building.jpg" alt="School Building">
+
+        <img src="images/playground.webp" alt="School Playground">
+
+        <img src="images/aschool-building.jpg" alt="School Campus">
+
+    </div>
+
+</section>
+
+<!-- ================= ADMISSION ================= -->
+
+<section class="admission" id="admission">
+
+    <h2>Give Your Child a Bright Future!</h2>
+
+    <p>Admissions Open for Pre Nursery to Class 4.</p>
+
+    <a href="#contact" class="btn">
+
+        <i class="fa-solid fa-paper-plane"></i>
+
+        Enquire Now
+
+    </a>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="section-heading">
+
+        <span>GET IN TOUCH</span>
+
+        <h2>Contact Our School</h2>
+
+        <p>We would love to hear from you.</p>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <div class="contact-item">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+
+                    <h3>School Address</h3>
+
+                    <p>
+                        Rana Pratap Nagar, Adarsh Colony,
+                        Near Surya Chowk, Bokaro, Jharkhand.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <div>
+
+                    <h3>Contact Numbers</h3>
+
+                    <p>
+                        7209633107<br>
+                        6299488252
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                <div>
+
+                    <h3>Classes</h3>
+
+                    <p>Pre Nursery to Class 4</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3>Future Palace International School</h3>
+
+            <p>
+                A Bright Start for a Better Tomorrow.
+                We believe in learning, creativity,
+                confidence and overall development
+                of every child.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <p><a href="#home">Home</a></p>
+
+            <p><a href="#about">About Us</a></p>
+
+            <p><a href="#classes">Our Classes</a></p>
+
+            <p><a href="#gallery">Gallery</a></p>
+
+        </div>
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <p>Rana Pratap Nagar, Bokaro</p>
+
+            <p>7209633107</p>
+
+            <p>6299488252</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 Future Palace International School.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+<!-- ================= WHATSAPP FLOAT BUTTON ================= -->
+
+<a
+    href="https://wa.me/917209633107"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contact on WhatsApp"
+>
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- FIXED ADMISSION BUTTON -->
+<button type="button" class="admission-bottom-btn" id="openAdmission" aria-haspopup="dialog" aria-controls="admissionModal">
+    <i class="fa-solid fa-graduation-cap"></i> Apply for Admission
+</button>
+
+<!-- ADMISSION FORM POPUP -->
+<div class="admission-modal" id="admissionModal" aria-hidden="true">
+    <div class="admission-modal-card" role="dialog" aria-modal="true" aria-labelledby="admissionTitle">
+        <button type="button" class="admission-close" id="closeAdmission" aria-label="Close admission form">&times;</button>
+        <!-- ADMISSION FORM -->
+
+        <div class="contact-form">
+
+            <h3 id="admissionTitle">Admission Enquiry</h3>
+
+            <form id="admissionForm">
+
+                <input
+                    type="text"
+                    id="parentName"
+                    placeholder="Parent's Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="childName"
+                    placeholder="Child's Name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Mobile Number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+                <select id="className" required>
+
+                    <option value="">Select Class</option>
+
+                    <option>Pre Nursery</option>
+                    <option>Nursery</option>
+                    <option>LKG</option>
+                    <option>UKG</option>
+                    <option>Class 1</option>
+                    <option>Class 2</option>
+                    <option>Class 3</option>
+                    <option>Class 4</option>
+
+                </select>
+
+                <textarea
+                    id="message"
+                    rows="4"
+                    placeholder="Your Message"
+                ></textarea>
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Submit Enquiry
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* ADMISSION POPUP OPEN / CLOSE */
+const admissionModal = document.getElementById("admissionModal");
+document.getElementById("openAdmission").addEventListener("click", function(){
+    admissionModal.classList.add("active");
+    admissionModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+});
+function closeAdmissionModal(){
+    admissionModal.classList.remove("active");
+    admissionModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+document.getElementById("closeAdmission").addEventListener("click", closeAdmissionModal);
+admissionModal.addEventListener("click", function(e){
+    if(e.target === admissionModal) closeAdmissionModal();
+});
+document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && admissionModal.classList.contains("active")) closeAdmissionModal();
+});
+
+
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    document.getElementById("navLinks").classList.toggle("active");
+
+}
+
+/* CLOSE MOBILE MENU AFTER CLICK */
+
+document.querySelectorAll(".nav-links a").forEach(function(link){
+
+    link.addEventListener("click",function(){
+
+        document.getElementById("navLinks").classList.remove("active");
+
+    });
+
+});
+
+/* ADMISSION FORM WHATSAPP */
+
+document.getElementById("admissionForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const parent = document.getElementById("parentName").value.trim();
+
+    const child = document.getElementById("childName").value.trim();
+
+    const phone = document.getElementById("phone").value.trim();
+
+    const className = document.getElementById("className").value;
+
+    const message = document.getElementById("message").value.trim();
+
+    const whatsappMessage =
+
+        "NEW ADMISSION ENQUIRY\n\n" +
+
+        "School: Future Palace International School\n" +
+
+        "Parent Name: " + parent + "\n" +
+
+        "Child Name: " + child + "\n" +
+
+        "Mobile: " + phone + "\n" +
+
+        "Class: " + className + "\n" +
+
+        "Message: " + message;
+
+    const whatsappURL = "https://wa.me/917209633107?text=" +
+        encodeURIComponent(whatsappMessage);
+
+    // Open WhatsApp with the completed admission enquiry.
+    const whatsappWindow = window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    // Close the popup after submission. If the browser blocks popups,
+    // send the current tab to WhatsApp instead.
+    closeAdmissionModal();
+    if (!whatsappWindow) {
+        window.location.href = whatsappURL;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
